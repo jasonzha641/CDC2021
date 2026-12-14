@@ -1,0 +1,50 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          options validvarname=any;
+NOTE: Option VALIDVARNAME changed to ANY.
+5
+6          /* stand-in for countymadepercent.csv: a few county rows with the same column names */
+7          data work.uninsuredp;
+8            infile datalines dsd truncover;
+9            length 'State Name'n $20 'FIPS Code'n $5 'County Name'n $30 'Total Non-Elderly Population (Ex'n $12 'Uninsured Population (Excluding'n $12 'Percent Uninsured'n $4
+10             '% Other Language Spoken in HH'n '% Tagalog Spoken in HH'n '% Russian Spoken in HH'n '% Vietnamese Spoken in HH'n '% Korean Spoken in HH'n '% Chinese Spoken in HH'n '% Spanish Spoken in HH'n '% English Spoken in HH'n '% No English Speaking Adults in'n $4;
+11           input 'State Name'n 'FIPS Code'n 'County Name'n 'Total Non-Elderly Population (Ex'n 'Uninsured Population (Excluding'n 'Percent Uninsured'n
+12             '% Other Language Spoken in HH'n '% Tagalog Spoken in HH'n '% Russian Spoken in HH'n '% Vietnamese Spoken in HH'n '% Korean Spoken in HH'n '% Chinese Spoken in HH'n '% Spanish Spoken in HH'n '% English Spoken in HH'n '% No English Speaking Adults in'n;
+13         datalines;
+18         ;
+19         run;
+
+NOTE: The data set WORK.UNINSUREDP has 4 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         DATA work.v2(DROP = 'FIPS Code'n '% Other Language Spoken in HH'n '% Tagalog Spoken in HH'n
+22         '% Russian Spoken in HH'n '% Vietnamese Spoken in HH'n '% Korean Spoken in HH'n '% Chinese Spoken in HH'n
+23         '% Spanish Spoken in HH'n '% English Spoken in HH'n '% No English Speaking Adults in'n);
+24         SET work.uninsuredp;
+25         where 'State Name'n = "New York";
+26         RUN;
+
+NOTE: There were 3 observations read from the data set WORK.UNINSUREDP.
+      WHERE 'State Name'n='New York';
+NOTE: The data set WORK.V2 has 3 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+27
+28         PROC PRint data= work.v2;
+29         RUN;
+
+NOTE: There were 3 observations read from the data set WORK.V2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
