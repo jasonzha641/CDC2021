@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_county_import_subset",
+  "source_file": "CDCOFFICIAL.sas",
+  "source_blob_sha": "b6935cf6fa9e2ebeba95f83a1e99433522baf502",
+  "source_commit": "36d1e6d527019067060d035c85bd2199c30ba5a6",
+  "notes": "DROP/WHERE DATA steps from CDCOFFICIAL.sas unchanged; PROC IMPORT of the external county CSV replaced by an inline datalines stand-in with the same column names; export steps and unrelated steps omitted."
+}

@@ -1,0 +1,8 @@
+                                                   The Jenner System               20:32 Monday, December 14, 2026     1
+
+Obs   State Name   County Name   Total Non-Elderly Population (Ex   Uninsured Population (Excluding   Percent Uninsured
+
+ 1     New York    Albany NY                249,600                             7,300                        3%
+ 2     New York    Allegany NY              36,900                              3,300                        9%
+ 3     New York    Bronx NY                 1,100,500                           98,200                       9%
+
